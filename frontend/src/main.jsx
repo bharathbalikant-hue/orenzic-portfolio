@@ -104,6 +104,14 @@ const projects=[
   img:'./projects/vretixo.png',
   desc:'High-performance static hosting and zero-config deployment platform with global edge delivery and auto-SSL.',
   features:['Drag-and-drop ZIP/TAR deployments','Global edge CDN & 99.99% uptime','Auto-SSL & instant rollbacks','Real-time infrastructure status']
+ },
+ {
+  title:'SUPRAA',
+  category:'Automotive & Racing Concept',
+  url:'https://kaleidoscopic-torte-28b043.netlify.app/',
+  img:'./projects/kaleidoscopic.png',
+  desc:'High-contrast racing division concept showcase engineered around pure performance, telemetry, and precision.',
+  features:['Interactive garage & spec explorer','Performance & design storytelling','Book a drive booking flow','Sleek dark-mode editorial UI']
  }
 ]
 const nav=['about','services','work','technology','team','internships','contact']
