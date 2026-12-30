@@ -13,7 +13,39 @@ const mail='mailto:orenzic_technologies@viastra.in?subject=Project%20enquiry',si
 const domains=[['Frontend development','Responsive interfaces, modern web experiences and interactive layouts.'],['Backend development','Scalable APIs, database architecture, authentication and reliable server-side applications.'],['Full stack development','End-to-end applications joining interfaces, backend services and databases.'],['Agentic AI and artificial intelligence','AI applications, autonomous agents and contextual chatbots.']]
 const more=[['Responsive interfaces for desktop and mobile','Interactive layouts and modern web experiences','Tools: React, HTML, CSS, JavaScript'],['APIs designed to scale','Database architecture and authentication','Tools: Node.js, Python, REST APIs'],['Interface, backend and database built together','One application, from the first screen to the stored data'],['Autonomous agents and contextual chatbots','AI applications and AI-powered solutions','Areas: machine learning, LLMs, AI agents']]
 const More=({items})=><details onToggle={()=>ScrollTrigger.refresh()}><summary>View details</summary><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></details>
-const tech=[['Frontend','React','HTML','CSS','JavaScript'],['Backend','Node.js','Python','REST APIs'],['Artificial intelligence','Machine learning','LLMs','AI agents']]
+const tech=[
+ {
+  name:'Frontend',
+  summary:'Crafting fast, accessible, and interactive user interfaces across desktop and mobile.',
+  items:[
+   ['React','UI Architecture','Component-driven SPAs, reusable UI systems, and reactive state management.'],
+   ['HTML5','Semantic Markup','Accessible document structure, SEO metadata, and native media integration.'],
+   ['CSS3','Design & Layout','Responsive Grid & Flexbox, fluid typography, glassmorphism, and mobile-first styling.'],
+   ['JavaScript (ES6+)','Client Logic','Async API orchestration, dynamic DOM control, and interactive user flows.'],
+   ['Vite & GSAP','Build & Motion','Fast bundling, ScrollTrigger choreography, and smooth scroll experiences.']
+  ]
+ },
+ {
+  name:'Backend',
+  summary:'Engineering reliable APIs, secure authentication, and scalable server architectures.',
+  items:[
+   ['Node.js','Server Runtime','Event-driven services, real-time endpoints, and high-concurrency backends.'],
+   ['Python','Services & Data','FastAPI/Flask backends, automation pipelines, and AI service orchestration.'],
+   ['REST APIs','Integration','Clean versioned endpoints, request validation, and token-based authentication.'],
+   ['Databases & Cloud','Data Layer','Structured & NoSQL storage, Firebase, edge hosting, and production monitoring.']
+  ]
+ },
+ {
+  name:'Artificial intelligence',
+  summary:'Building practical AI systems, autonomous agents, and context-aware applications.',
+  items:[
+   ['LLMs','Language & Reasoning','Prompt engineering, structured outputs, function calling, and contextual chat.'],
+   ['AI Agents','Autonomous Workflows','Multi-step task planning, tool execution, and automated decision pipelines.'],
+   ['Machine Learning','Predictive Models','Classification, pattern recognition, embeddings, and custom model pipelines.'],
+   ['RAG & Vector Search','Knowledge Retrieval','Grounding AI responses in private documents and live domain data.']
+  ]
+ }
+]
 const team=[['Jalla Rohith Krishna','Founder'],['Balikanti Bharath','Co-Founder'],['T. Swathi Priya','Member'],['T. Vyshnavi','Member'],['P. Rasagna','Member']]
 const steps=[['Understand','The problem and the project requirements.'],['Design','The architecture and the experience.'],['Engineer','The solution, with appropriate technologies.'],['Deliver','Test, refine and deliver the product.']]
 const projects=[
@@ -226,7 +258,7 @@ function App(){
    <section id="about" className="right"><h2>Technology with purpose.</h2><p>Orenzic Technologies LLP focuses on <mark>software engineering</mark>, <mark>artificial intelligence</mark> and <mark>modern digital solutions</mark>. We turn creative ideas into practical software, websites and mobile apps.</p><p className="tag">Innovate. Build. Transform.</p></section>
    <section id="services"><h2>Engineering what’s next.</h2>{domains.map(([t,d],i)=><article key={t} className={'d d'+i}><h3>{t}</h3><p>{d}</p><More items={more[i]}/></article>)}</section>
    <section id="work"><h2>Built with intelligence.</h2><div className="work-grid">{projects.map(p=><article key={p.title} className="case"><a className="case-media" href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.img} alt={p.title+' project preview'} loading="lazy"/><span>{p.category}</span></a><div className="case-body"><h3>{p.title}</h3><p>{p.desc}</p><More items={p.features}/><a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">View project →</a></div></article>)}</div></section>
-   <section id="technology" className="right"><h2>Tools behind the thinking.</h2><div>{tech.map(([g],i)=><button key={g} aria-pressed={group===i} onClick={()=>setGroup(i)}>{g}</button>)}</div><ul className="net">{tech[group].slice(1).map(x=><li key={x}>{x}</li>)}</ul></section>
+   <section id="technology" className="right"><h2>Tools behind the thinking.</h2><p className="tech-summary">{tech[group].summary}</p><div className="tech-tabs">{tech.map((g,i)=><button key={g.name} aria-pressed={group===i} onClick={()=>setGroup(i)}>{g.name}</button>)}</div><ul className="net">{tech[group].items.map(([title,role,desc])=><li key={title}><span className="tech-role">{role}</span><h3>{title}</h3><p>{desc}</p></li>)}</ul></section>
    <section id="team"><h2>People behind Orenzic.</h2><ul className="team">{team.map(([n,role])=><li key={n}><i aria-hidden="true">{n.replace(/^.\. /,'')[0]}</i><h3>{n}</h3>{role}</li>)}</ul></section>
    <section id="internships"><h2>Learn by building.</h2><p><mark>Project-based learning</mark> with <mark>practical tasks</mark> in frontend, backend, full stack, and agentic AI and artificial intelligence.</p><a className="btn" href={site}>Explore internship opportunities →</a></section>
    <section id="process"><h2>From an idea to engineering.</h2><div className="steps"><div className="line"/><ol>{steps.map(([t,d])=><li key={t}><h3>{t}</h3>{d}</li>)}</ol></div></section>
