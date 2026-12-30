@@ -64,6 +64,14 @@ const projects=[
   img:'./projects/mrduride.png',
   desc:'Campus-verified ride-sharing PWA built for university students with institutional email authentication.',
   features:['Verified university email login','Installable mobile PWA experience','Campus ride matching','Secure student authentication']
+ },
+ {
+  title:'RB VERTIXO',
+  category:'Cloud Hosting & Deployments',
+  url:'https://rb-vretixo.web.app/',
+  img:'./projects/vretixo.png',
+  desc:'High-performance static hosting and zero-config deployment platform with global edge delivery and auto-SSL.',
+  features:['Drag-and-drop ZIP/TAR deployments','Global edge CDN & 99.99% uptime','Auto-SSL & instant rollbacks','Real-time infrastructure status']
  }
 ]
 const nav=['about','services','work','technology','team','internships','contact']
