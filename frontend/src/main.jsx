@@ -16,6 +16,56 @@ const More=({items})=><details onToggle={()=>ScrollTrigger.refresh()}><summary>V
 const tech=[['Frontend','React','HTML','CSS','JavaScript'],['Backend','Node.js','Python','REST APIs'],['Artificial intelligence','Machine learning','LLMs','AI agents']]
 const team=[['Jalla Rohith Krishna','Founder'],['Balikanti Bharath','Co-Founder'],['T. Swathi Priya','Member'],['T. Vyshnavi','Member'],['P. Rasagna','Member']]
 const steps=[['Understand','The problem and the project requirements.'],['Design','The architecture and the experience.'],['Engineer','The solution, with appropriate technologies.'],['Deliver','Test, refine and deliver the product.']]
+const projects=[
+ {
+  title:'VIASTRA',
+  category:'Travel Safety & Emergency Response',
+  url:'https://viastra.in',
+  img:'./projects/viastra.png',
+  desc:'Real-time incident reporting, live mapping, and connected emergency response platform.',
+  features:['Emergency response & SOS','Live location and incident tracking','Emergency QR & trusted contacts','Community-powered road safety']
+ },
+ {
+  title:'NEXORA',
+  category:'AI Website Builder',
+  url:'https://nexora-7ai.web.app/',
+  img:'./projects/nexora.jpg',
+  desc:'AI-powered website builder that turns natural-language prompts into modern, responsive web layouts.',
+  features:['Prompt-to-website generation','Live interactive studio canvas','Modern responsive templates','Instant deployment workflow']
+ },
+ {
+  title:'SWAZORA',
+  category:'E-Commerce Platform',
+  url:'https://swazora.vercel.app/',
+  img:'./projects/swazora.jpg',
+  desc:'Modern online shopping destination featuring curated essentials, fast browsing, and seamless checkout.',
+  features:['1000+ curated products','Category & deal discovery','Responsive mobile-first storefront','Fast cart and checkout flow']
+ },
+ {
+  title:'CHEAT SHIKARII',
+  category:'Food Discovery & Ordering',
+  url:'https://cheat-shikarii.vercel.app/',
+  img:'./projects/cheat-shikari.png',
+  desc:'Vibrant food discovery and ordering experience built around fresh ingredients and community picks.',
+  features:['Interactive menu & popular picks','Explore & community food stories','Multi-language & search support','Responsive desktop & mobile UI']
+ },
+ {
+  title:'OPTIQUE',
+  category:'Premium Eyewear Store',
+  url:'https://glasses-95954.web.app/',
+  img:'./projects/glasses.png',
+  desc:'Luxury eyewear storefront blending classic aesthetics with interactive frame collections and cart.',
+  features:['Signature eyewear showcase','Interactive collection explorer','Live shopping cart & account','Minimalist dark-mode UI']
+ },
+ {
+  title:'MRDU RIDE',
+  category:'Campus Mobility (GOMATE)',
+  url:'https://mrduride.web.app/',
+  img:'./projects/mrduride.png',
+  desc:'Campus-verified ride-sharing PWA built for university students with institutional email authentication.',
+  features:['Verified university email login','Installable mobile PWA experience','Campus ride matching','Secure student authentication']
+ }
+]
 const nav=['about','services','work','technology','team','internships','contact']
 function App(){
  const[pct,setPct]=useState(0),[open,setOpen]=useState(false),[group,setGroup]=useState(0)
@@ -167,7 +217,7 @@ function App(){
    <section id="home"><p className="pill">Orenzic Technologies · 2026 internship program</p><h1>Design<br/>Without<br/>Limits<i/></h1><p className="glass">Orenzic Technologies (orenzic.in): practical learning, real-world projects and technical skills. Explore our official project-based internship tracks for 2026.</p><a className="btn explore" href="#internships">Explore internships →</a></section>
    <section id="about" className="right"><h2>Technology with purpose.</h2><p>Orenzic Technologies LLP focuses on <mark>software engineering</mark>, <mark>artificial intelligence</mark> and <mark>modern digital solutions</mark>. We turn creative ideas into practical software, websites and mobile apps.</p><p className="tag">Innovate. Build. Transform.</p></section>
    <section id="services"><h2>Engineering what’s next.</h2>{domains.map(([t,d],i)=><article key={t} className={'d d'+i}><h3>{t}</h3><p>{d}</p><More items={more[i]}/></article>)}</section>
-   <section id="work"><h2>Built with intelligence.</h2><div className="case"><h3>VIASTRA</h3><p>Travel safety and emergency response platform, designed around <mark>real-time communication</mark> and <mark>connected safety</mark>.</p><More items={['Emergency response','Live location and incident tracking','Trusted contact network','Smart emergency alerts','Road safety','Community-powered assistance']}/><small>Category: travel safety. Technology stack and media: to be added.</small><br/><a className="btn" href={site}>View project</a></div><div className="case empty"><h3>Your next project</h3><p>Editable placeholder. Add a title, description, stack, category and image.</p></div></section>
+   <section id="work"><h2>Built with intelligence.</h2><div className="work-grid">{projects.map(p=><article key={p.title} className="case"><a className="case-media" href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.img} alt={p.title+' project preview'} loading="lazy"/><span>{p.category}</span></a><div className="case-body"><h3>{p.title}</h3><p>{p.desc}</p><More items={p.features}/><a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">View project →</a></div></article>)}</div></section>
    <section id="technology" className="right"><h2>Tools behind the thinking.</h2><div>{tech.map(([g],i)=><button key={g} aria-pressed={group===i} onClick={()=>setGroup(i)}>{g}</button>)}</div><ul className="net">{tech[group].slice(1).map(x=><li key={x}>{x}</li>)}</ul></section>
    <section id="team"><h2>People behind Orenzic.</h2><ul className="team">{team.map(([n,role])=><li key={n}><i aria-hidden="true">{n.replace(/^.\. /,'')[0]}</i><h3>{n}</h3>{role}</li>)}</ul></section>
    <section id="internships"><h2>Learn by building.</h2><p><mark>Project-based learning</mark> with <mark>practical tasks</mark> in frontend, backend, full stack, and agentic AI and artificial intelligence.</p><a className="btn" href={site}>Explore internship opportunities →</a></section>
